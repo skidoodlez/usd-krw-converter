@@ -114,13 +114,18 @@ isn't a one-time pipeline step, it's ongoing.
 - **Push what you scanned.** The image pushed to GHCR is the identical image
   Trivy scanned earlier in the same job — no second build step that could
   silently produce a different artifact.
+- **SHA-pinned third-party Action.** `aquasecurity/trivy-action` is pinned to
+  its release commit SHA (with the version as a trailing comment) rather than
+  a mutable tag — a tag can be force-moved upstream to point at different
+  code, a SHA can't. GitHub-authored actions (`actions/*`, `docker/*`,
+  `github/*`) are left on tags here since they're a lower-risk, well-audited
+  source and SHA-pinning all of them would hurt readability for not much
+  extra protection; on a real production pipeline I'd pin those too.
 
 ### What I'd add for a production system
 
 This is scoped as a small, clean demo rather than a gold-plated setup. Given
-more time, the next hardening steps would be: pinning third-party Actions to
-a commit SHA instead of a version tag (protects against a tag being
-force-moved to malicious content upstream), signing the pushed image with
+more time, the next hardening steps would be: signing the pushed image with
 [cosign](https://github.com/sigstore/cosign) and verifying the signature on
 pull, and generating an SBOM (e.g. with Syft) alongside the image.
 
