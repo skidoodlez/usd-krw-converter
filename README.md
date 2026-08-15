@@ -111,6 +111,13 @@ isn't a one-time pipeline step, it's ongoing.
 - **Least privilege.** `permissions: contents: read` is set at the workflow
   level; the `build-scan-push` job elevates to `packages: write` only for
   itself, and only that job can push.
+- **Fail on fixable, don't fail forever on unfixable.** Trivy runs with
+  `ignore-unfixed: true`, so it only breaks the build for `CRITICAL`/`HIGH`
+  vulnerabilities that have a published fix. The `python:3.12-slim` base
+  image will always carry a handful of upstream Debian package CVEs with no
+  patch released yet; failing the pipeline on those wouldn't make the app
+  safer, it would just make the build permanently red and train everyone to
+  ignore it. Fixable issues still hard-fail.
 - **Push what you scanned.** The image pushed to GHCR is the identical image
   Trivy scanned earlier in the same job — no second build step that could
   silently produce a different artifact.
