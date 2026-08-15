@@ -9,7 +9,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
-FX_API_URL = "https://api.frankfurter.app/latest"
+FX_API_URL = "https://api.frankfurter.dev/v1/latest"
 
 
 def fetch_usd_krw_rate() -> float:
