@@ -1,11 +1,11 @@
 # --- builder: install dependencies into an isolated prefix ---
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # --- runtime: minimal image, non-root user, only what's needed to run ---
-FROM python:3.12-slim
+FROM python:3.14-slim
 WORKDIR /app
 
 RUN addgroup --system app && adduser --system --ingroup app app
